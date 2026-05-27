@@ -1,0 +1,52 @@
+
+--------------------------------------------------
+Baseline Training and Evaluation Protocol
+--------------------------------------------------
+
+All baseline methods (SRGAN, ESRGAN, EDSR, SwinIR, and DAT) were retrained using the identical preprocessing, dataset split, and evaluation protocol adopted for the proposed model.
+
+Shared Dataset Protocol
+------------------------------
+- Dataset: LUNA16 CT dataset
+- Train/Validation/Test split: identical for all methods
+- Split strategy: volume-level partitioning
+- Training ratio: 70%
+- Validation ratio: 10%
+- Test ratio: 20%
+- Random seed: 123
+
+Shared Preprocessing
+-------------------------
+- Input modality: single-channel grayscale CT slices
+- HR patch size: 352×352
+- LR patch size: 88×88
+- Scale factor: ×4
+- Normalization range: [0,1]
+- Data augmentation:
+  - Horizontal flipping
+  - Vertical flipping
+  - Rotation
+
+LR Generation Protocol
+-------------------------------
+During training, LR images were generated on-the-fly using bicubic downsampling with a scaling factor of ×4 from the corresponding HR patches.
+
+For evaluation, a fixed pre-generated LR test set was used for all methods to ensure fair and reproducible benchmarking.
+
+
+Shared Evaluation Metrics
+----------------------------
+The following metrics were computed identically for all methods:
+- PSNR
+- SSIM
+- LPIPS
+- DISTS
+
+Shared Training Settings
+--------------------------------
+- Optimizer: Adam
+- Batch size: 4
+- Number of epochs: 100
+- EMA decay: 0.999
+
+The baseline implementations were adapted from publicly available official repositories and retrained under the same experimental protocol.
